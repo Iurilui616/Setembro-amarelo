@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Setembro Amarelo - Prevenção ao Suicídio</title>
+	<meta name="description" content="Conteúdo educativo e interativo sobre prevenção ao suicídio. Dicas, exercícios, recursos de ajuda e plano de segurança.">
+	<style>
+		:root {
+			--primary-yellow: #FFD700;
+			--dark-yellow: #B8860B;
+			--light-yellow: #FFF8CC;
+			--bg-light: #FAFAFA;
+			--bg-dark: #121212;
+			--text-light: #222;
+			--text-dark: #f0f0f0;
+			--card-light: #fff;
+			--card-dark: #1f1f1f;
+			--accent-green: #4CAF50;
+			--accent-red: #f44336;
+			--accent-blue: #4f8cff;
+			--muted: #6b7280;
+			--radius-lg: 18px;
+			--radius-md: 12px;
+			--shadow: 0 12px 35px rgba(0,0,0,.12);
+			--shadow-weak: 0 6px 18px rgba(0,0,0,.08);
+		}
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		html { scroll-behavior: smooth; }
+		body {
+			font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+			line-height: 1.6;
+			background: var(--bg-light);
+			color: var(--text-light);
+			overflow-x: hidden;
+		}
+		.light-theme {
+			background: linear-gradient(135deg, var(--bg-light) 0%, var(--light-yellow) 100%);
+			color: var(--text-light);
+		}
+		.dark-theme {
+			background: linear-gradient(135deg, var(--bg-dark) 0%, #2d2d00 100%);
+			color: var(--text-dark);
+		}
+		/* Alto contraste e acessibilidade */
+		.high-contrast * { outline-color: #000 !important; }
+		.high-contrast .btn, .high-contrast .theme-toggle { filter: contrast(1.4) saturate(1.2); }
+		.large-font { font-size: 18px; }
+
+		a { color: #0b5fff; }
+		.dark-theme a { color: #8ab4ff; }
+
+		.header {
+			text-align: center;
+			padding: 80px 20px 40px;
+			position: relative;
+		}
+		.header h1 {
+			font-size: 3rem;
+			background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin-bottom: 10px;
+			animation: pulse 2s ease-in-out infinite;
+		}
+		.subtitle { font-size: 1.2rem; opacity: 0.9; }
+		.counter {
+			font-size: 1.2rem;
+			font-weight: bold;
+			color: var(--primary-yellow);
+			margin: 15px 0 0;
+		}
+		@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+
+		.actions-bar {
+			display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0 0;
+		}
+		.theme-toggle, .a11y-toggle, .font-toggle, .contrast-toggle {
+			background: var(--primary-yellow);
+			border: none; border-radius: 50px;
+			padding: 10px 16px; cursor: pointer; font-weight: 700;
+			box-shadow: var(--shadow-weak);
+		}
+		.theme-toggle:focus, .a11y-toggle:focus, .font-toggle:focus, .contrast-toggle:focus { outline: 3px solid #000; outline-offset: 2px; }
+
+		.floating-particles { position: fixed; inset: 0; pointer-events: none; z-index: -1; }
+		.particle { position: absolute; background: var(--primary-yellow); border-radius: 50%; animation: float 6s ease-in-out infinite; opacity: .25; }
+		@keyframes float { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-20px) } }
+
+		.section { padding: 40px 20px; }
+		.stats-grid {
+			display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			gap: 20px; max-width: 1200px; margin: 0 auto;
+		}
+		.card {
+			background: var(--card-light); border-radius: var(--radius-lg); padding: 22px;
+			box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease;
+		}
+		.dark-theme .card { background: var(--card-dark); }
+		.card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0,0,0,.14); }
+		.card .stat-number { font-size: 2rem; color: var(--primary-yellow); font-weight: 800; }
+		.card .stat-label { font-weight: 700; margin-top: 6px; }
+		.card .stat-description { color: var(--muted); margin-top: 8px; }
+
+		.section-title {
+			text-align: center; color: var(--primary-yellow); font-size: 2rem; margin-bottom: 16px;
+		}
+
+		/* Gráficos simples */
+		.chart { display: flex; align-items: end; gap: 14px; height: 220px; margin-top: 10px; }
+		.bar { width: 56px; background: linear-gradient(0deg, var(--primary-yellow), var(--dark-yellow)); border-radius: 6px 6px 0 0; position: relative; cursor: pointer; }
+		.bar-label { position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); font-size: .9rem; font-weight: 700; }
+		.bar-value { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-weight: 700; font-size: .9rem; }
+
+		/* Quiz */
+		.quiz-container { max-width: 900px; margin: 0 auto; }
+		.quiz-box { background: var(--card-light); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow); }
+		.dark-theme .quiz-box { background: var(--card-dark); }
+		.quiz-question { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; }
+		.quiz-options { display: grid; gap: 10px; }
+		.quiz-option {
+			background: var(--light-yellow); border: 2px solid var(--primary-yellow); border-radius: var(--radius-md);
+			padding: 14px; cursor: pointer; transition: transform .15s ease, background .15s ease;
+		}
+		.dark-theme .quiz-option { background: #3d3d00; border-color: var(--dark-yellow); }
+		.quiz-option:hover { transform: scale(1.01); background: var(--primary-yellow); }
+		.quiz-option.correct { background: var(--accent-green); color: #fff; border-color: var(--accent-green); }
+		.quiz-option.incorrect { background: var(--accent-red); color: #fff; border-color: var(--accent-red); }
+		.progress { width: 100%; height: 10px; background: #e5e7eb; border-radius: 6px; overflow: hidden; margin: 10px 0 16px; }
+		.progress .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary-yellow), var(--dark-yellow)); transition: width .4s ease; }
+		.btn {
+			background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow)); border: none; border-radius: 26px;
+			padding: 12px 20px; font-size: 1rem; font-weight: 800; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+			color: #333; text-decoration: none; display: inline-block;
+		}
+		.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,215,0,.35); }
+
+		/* Exercícios de respiração e mindfulness */
+		.exercise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 10px; }
+		.exercise { background: var(--card-light); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow); }
+		.dark-theme .exercise { background: var(--card-dark); }
+		.breathing-circle {
+			width: 180px; height: 180px; border: 4px solid var(--primary-yellow); border-radius: 50%;
+			margin: 18px auto; display: flex; align-items: center; justify-content: center; font-weight: 800;
+			transition: transform 4s ease, background 1s ease;
+		}
+		.breathing-circle.inhale { transform: scale(1.25); background: rgba(255, 215, 0, 0.2); }
+		.breathing-circle.exhale { transform: scale(.85); background: rgba(255, 215, 0, 0.1); }
+
+		/* Dicas e listas */
+		.tip { background: var(--card-light); border-left: 6px solid var(--primary-yellow); border-radius: 10px; padding: 16px; box-shadow: var(--shadow-weak); }
+		.dark-theme .tip { background: var(--card-dark); }
+		.list { margin: 10px 0 0 18px; }
+
+		/* Recursos e emergência */
+		.resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 1000px; margin: 0 auto; }
+		.resource-card { background: var(--card-light); border-radius: var(--radius-md); padding: 18px; text-align: center; border: 2px solid transparent; transition: transform .15s ease, border-color .15s ease; }
+		.dark-theme .resource-card { background: var(--card-dark); }
+		.resource-card:hover { border-color: var(--primary-yellow); transform: translateY(-4px); }
+		.resource-icon { font-size: 2rem; margin-bottom: 8px; color: var(--primary-yellow); }
+
+		.emergency { background: linear-gradient(135deg, #ff6b6b, #ffd93d); color: #fff; border-radius: var(--radius-lg); padding: 24px; text-align: center; box-shadow: var(--shadow); }
+		.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+		.contact-item { background: rgba(255,255,255,.2); border-radius: 12px; padding: 14px; backdrop-filter: blur(6px); }
+
+		/* Plano de segurança e apoio */
+		.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+		.plan textarea, .plan input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd; background: #fff; color: #111; }
+		.dark-theme .plan textarea, .dark-theme .plan input { background: #2a2a2a; color: #fff; border-color: #444; }
+
+		/* Rastreador de humor */
+		.mood-grid { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 0 auto; }
+		.mood-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+		.mood-row label { min-width: 120px; font-weight: 700; }
+		.mood-input { flex: 1; min-width: 160px; }
+		.mood-chart { display: flex; gap: 8px; height: 140px; align-items: end; margin-top: 8px; }
+		.mood-bar { width: 22px; background: var(--accent-blue); border-radius: 4px 4px 0 0; }
+		.legend { font-size: .9rem; color: var(--muted); margin-top: 6px; }
+
+		/* Modal genérico */
+		.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 2000; align-items: center; justify-content: center; }
+		.modal-content { background: var(--card-light); border-radius: var(--radius-lg); padding: 24px; max-width: 520px; width: 92%; position: relative; }
+		.dark-theme .modal-content { background: var(--card-dark); }
+		.close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.6rem; cursor: pointer; }
+		.close:focus { outline: 3px solid #000; outline-offset: 2px; }
+
+		.footer { background: var(--card-light); padding: 24px 16px; text-align: center; margin-top: 24px; }
+		.dark-theme .footer { background: var(--card-dark); }
+
+		/* Utilidades */
+		.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+		.center { text-align: center; }
+		.spacer { height: 16px; }
+
+		/* Responsivo */
+		@media (max-width: 768px) {
+			.header h1 { font-size: 2.2rem; }
+			.section { padding: 28px 16px; }
+		}
+
+		/* Animação de entrada */
+		.reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+		.reveal.visible { opacity: 1; transform: translateY(0); }
+	</style>
+</head>
+<body class="light-theme" data-version="2.0" aria-live="polite">
+	<div class="floating-particles" id="particles" aria-hidden="true"></div>
+
+	<header class="header" role="banner">
+		<h1>Setembro Amarelo</h1>
+		<p class="subtitle">Juntos pela Vida — Prevenção ao Suicídio</p>
+		<p class="counter" id="livesCounter" aria-live="polite">Vidas impactadas hoje: <span id="counterValue">0</span></p>
+
+		<div class="actions-bar" role="toolbar" aria-label="Ajustes de visualização">
+			<button class="theme-toggle" id="themeToggle" title="Alternar tema" aria-pressed="false">🌙 Tema</button>
+			<button class="font-toggle" id="fontToggle" title="Aumentar/reduzir fonte" aria-pressed="false">🔠 Fonte</button>
+			<button class="contrast-toggle" id="contrastToggle" title="Ativar/desativar alto contraste" aria-pressed="false">🔳 Contraste</button>
+			<button class="a11y-toggle" id="a11yToggle" title="Guia de acessibilidade">♿ Acessibilidade</button>
+			<button class="a11y-toggle" id="printBtn" title="Imprimir página">🖨️ Imprimir</button>
+			<button class="a11y-toggle" id="shareBtn" title="Compartilhar">🔗 Compartilhar</button>
+		</div>
+	</header>
+
+	<section class="section reveal" aria-labelledby="statsTitle">
+		<h2 id="statsTitle" class="section-title">📈 Indicadores</h2>
+		<div class="stats-grid">
+			<div class="card" role="article">
+				<div class="stat-number" id="globalStat" aria-label="Mortes por suicídio no mundo por ano">703.000</div>
+				<div class="stat-label">Mortes por suicídio anualmente</div>
+				<p class="stat-description">Estimativa global anual.</p>
+			</div>
+			<div class="card" role="article">
+				<div class="stat-number" id="brazilStat" aria-label="Casos no Brasil">14.540</div>
+				<div class="stat-label">Casos no Brasil (2019)</div>
+				<p class="stat-description">Taxa de 6,9 por 100.000 habitantes.</p>
+			</div>
+			<div class="card" role="article">
+				<div class="stat-number" id="preventionStat" aria-label="Percentual de prevenção">90%</div>
+				<div class="stat-label">Casos potencialmente preveníveis</div>
+				<p class="stat-description">Com intervenções adequadas.</p>
+			</div>
+			<div class="card" role="article">
+				<div class="stat-number" id="helpStat" aria-label="Atendimento 24 horas">24h</div>
+				<div class="stat-label">Suporte CVV</div>
+				<p class="stat-description">Atendimento gratuito e contínuo.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section reveal" aria-labelledby="dataTitle">
+		<h2 id="dataTitle" class="section-title">📊 Dados Interativos</h2>
+		<div class="card">
+			<h3>Fatores de Risco por Idade</h3>
+			<div class="chart" role="list">
+				<div class="bar" style="height: 120px;" role="listitem" tabindex="0" aria-label="Faixa 15 a 24, 18%" data-age="15-24">
+					<div class="bar-value">18%</div>
+					<div class="bar-label">15-24</div>
+				</div>
+				<div class="bar" style="height: 80px;" role="listitem" tabindex="0" aria-label="Faixa 25 a 34, 12%" data-age="25-34">
+					<div class="bar-value">12%</div>
+					<div class="bar-label">25-34</div>
+				</div>
+				<div class="bar" style="height: 100px;" role="listitem" tabindex="0" aria-label="Faixa 35 a 54, 15%" data-age="35-54">
+					<div class="bar-value">15%</div>
+					<div class="bar-label">35-54</div>
+				</div>
+				<div class="bar" style="height: 140px;" role="listitem" tabindex="0" aria-label="Faixa 55+, 21%" data-age="55+">
+					<div class="bar-value">21%</div>
+					<div class="bar-label">55+</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="card" style="margin-top: 14px;">
+			<h3>Fatos Científicos</h3>
+			<div class="tip" style="margin-top: 10px;">
+				<strong>Neurociência:</strong> há evidências de alterações na atividade do córtex pré-frontal em pensamentos suicidas, ligado à decisão e ao controle inibitório.
+			</div>
+			<div class="tip" style="margin-top: 10px;">
+				<strong>Genética:</strong> fatores genéticos contribuem de forma relevante, mas o ambiente e intervenções psicossociais modulam significativamente o risco.
+			</div>
+		</div>
+	</section>
+
+	<section class="section reveal" aria-labelledby="quizTitle">
+		<h2 id="quizTitle" class="section-title">🧠 Quiz de Conscientização</h2>
+		<div class="quiz-container">
+			<div class="quiz-box">
+				<div class="progress" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+				<div class="quiz-question" id="quizQuestion">Carregando pergunta...</div>
+				<div class="quiz-options" id="quizOptions" role="list"></div>
+				<div class="spacer"></div>
+				<button class="btn" id="nextBtn" style="display: none;">Próxima Pergunta</button>
+				<div class="spacer"></div>
+				<div id="quizResult" aria-live="polite"></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section reveal" aria-labelledby="exTitle">
+		<h2 id="exTitle" class="section-title">🫁 Exercícios e Técnicas</h2>
+		<div class="exercise-grid">
+			<div class="exercise center">
+				<h3>Respiração 4-7-8</h3>
+				<p>Inspire 4s, segure 7s, expire 8s. Repita 4 vezes.</p>
+				<div class="breathing-circle" id="circle478" role="button" tabindex="0" aria-label="Iniciar respiração 4-7-8">Clique para iniciar</div>
+				<div class="row center">
+					<button class="btn" data-ex="478-start">Iniciar</button>
+					<button class="btn" data-ex="478-stop">Parar</button>
+				</div>
+			</div>
+
+			<div class="exercise center">
+				<h3>Respiração Ritmada 4-4</h3>
+				<p>Inspire 4s e expire 4s continuamente.</p>
+				<div class="breathing-circle" id="circle44">Clique para iniciar</div>
+				<div class="row center">
+					<button class="btn" data-ex="44-start">Iniciar</button>
+					<button class="btn" data-ex="44-stop">Parar</button>
+				</div>
+			</div>
+
+			<div class="exercise">
+				<h3>Grounding 5-4-3-2-1</h3>
+				<p>Use os sentidos para ancorar-se ao presente.</p>
+				<ol class="list">
+					<li>5 coisas que você vê</li>
+					<li>4 coisas que você sente ao toque</li>
+					<li>3 sons que você escuta</li>
+					<li>2 cheiros que percebe</li>
+					<li>1 gosto</li>
+				</ol>
+				<div class="spacer"></div>
+				<textarea id="groundingNotes" rows="4" placeholder="Anote aqui o que percebeu..."></textarea>
+				<div class="spacer"></div>
+				<button class="btn" id="saveGrounding">Salvar</button>
+			</div>
+
+			<div class="exercise">
+				<h3>Diário Guiado (3 minutos)</h3>
+				<p>Responda rapidamente, sem julgar.</p>
+				<ul class="list">
+					<li>O que estou sentindo agora?</li>
+					<li>O que está ao meu alcance hoje?</li>
+					<li>Qual o menor passo que posso dar?</li>
+				</ul>
+				<div class="spacer"></div>
+				<textarea id="journal" rows="5" placeholder="Escreva aqui..."></textarea>
+				<div class="spacer"></div>
+				<button class="btn" id="saveJournal">Salvar</button>
+			</div>
+
+			<div class="exercise">
+				<h3>Reestruturação de Pensamentos</h3>
+				<label for="thought">Pensamento automático</label>
+				<input id="thought" class="mood-input" type="text" placeholder="Ex.: 'Nada vai melhorar'">
+				<label for="evidence">Evidências contra</label>
+				<textarea id="evidence" rows="3" placeholder="Ex.: 'Já superei desafios parecidos'"></textarea>
+				<label for="altThought">Pensamento alternativo</label>
+				<input id="altThought" class="mood-input" type="text" placeholder="Ex.: 'É difícil, mas posso buscar ajuda'">
+				<div class="spacer"></div>
+				<button class="btn" id="saveCbt">Salvar</button>
+			</div>
+		</div>
+	</section>
+
+	<section class="section reveal" aria-labelledby="tipsTitle">
+		<h2 id="tipsTitle" class="section-title">💡 Dicas do Dia</h2>
+		<div class="card">
+			<p id="dailyTip" class="tip">Carregando dica...</p>
+			<div class="spacer"></div>
+			<div class="row">
+				<button class="btn" id="newTip">Nova dica</button>
+				<button class="btn" id="scheduleTip">Agendar dica a cada 4h</button>
+				<button class="btn" id="stopTips">Parar agendamento</button>
+			</div>
+		</div>
+
+		<div class="card" style="margin-top: 14px;">
+			<h3>Sinais de Alerta</h3>
+			<ul class="list">
+				<li>Falar sobre querer morrer</li>
+				<li>Isolamento social e perda de interesse</li>
+				<li>Mudanças bruscas de humor</li>
+				<li>Dar pertences importantes</li>
+				<li>Uso aumentado de álcool ou drogas</li>
+			</ul>
+		</div>
+
+		<div class="card" style="margin-top: 14px;">
+			<h3>Como Ajudar Alguém</h3>
+			<ul class="list">
+				<li>Ouça sem julgamento</li>
+				<li>Nomeie o que percebe: “Estou preocupado com você”</li>
+				<li>Ofereça companhia para buscar ajuda</li>
+				<li>Evite minimizar a dor</li>
+				<li>Se houver risco imediato, acione o 188, 192, 190 ou 193</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section reveal" aria-labelledby="planTitle">
+		<h2 id="planTitle" class="section-title">🛡️ Plano de Segurança e Apoio</h2>
+		<div class="plan">
+			<div class="card">
+				<h3>Sinais pessoais de alerta</h3>
+				<textarea id="psSigns" rows="4" placeholder="Ex.: insônia, pensamentos repetitivos, irritabilidade..."></textarea>
+			</div>
+			<div class="card">
+				<h3>Estratégias que funcionam para mim</h3>
+				<textarea id="psStrategies" rows="4" placeholder="Ex.: caminhar, tomar banho, ligar para alguém..."></textarea>
+			</div>
+			<div class="card">
+				<h3>Ambiente mais seguro</h3>
+				<textarea id="psEnvironment" rows="4" placeholder="Ex.: reduzir acesso a meios perigosos, ficar com pessoas de confiança..."></textarea>
+			</div>
+			<div class="card">
+				<h3>Contatos de apoio</h3>
+				<input id="psContact1" class="mood-input" type="text" placeholder="Nome e telefone 1">
+				<input id="psContact2" class="mood-input" type="text" placeholder="Nome e telefone 2" style="margin-top:8px;">
+				<input id="psContact3" class="mood-input" type="text" placeholder="Nome e telefone 3" style="margin-top:8px;">
+				<div class="spacer"></div>
+				<button class="btn" id="savePlan">Salvar plano</button>
+			</div>
+		</div>
+	</section>
+
+	<section class="section reveal" aria-labelledby="moodTitle">
+		<h2 id="moodTitle" class="section-title">📌 Rastreador de Humor</h2>
+		<div class="card">
+			<div class="mood-grid">
+				<div class="mood-row">
+					<label for="mood">Humor (0 a 10):</label>
+					<input id="mood" class="mood-input" type="range" min="0" max="10" value="5" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5">
+					<span id="moodValue" aria-live="polite">5</span>
+				</div>
+				<div class="mood-row">
+					<label for="moodNote">Nota rápida:</label>
+					<input id="moodNote" class="mood-input" type="text" placeholder="O que influenciou seu humor hoje?">
+					<button class="btn" id="saveMood">Salvar dia</button>
+					<button class="btn" id="clearMood">Limpar histórico</button>
+				</div>
+				<div class="mood-chart" id="moodChart" aria-label="Gráfico de humor"></div>
+				<div class="legend">Os dados ficam salvos somente no seu dispositivo (localStorage).</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section reveal" aria-labelledby="resourcesTitle">
+		<h2 id="resourcesTitle" class="section-title">🆘 Recursos de Ajuda</h2>
+		<div class="resources-grid">
+			<div class="resource-card">
+				<div class="resource-icon">📞</div>
+				<h3>CVV - 188</h3>
+				<p>Centro de Valorização da Vida</p>
+				<p>24h • Gratuito</p>
+			</div>
+			<div class="resource-card">
+				<div class="resource-icon">🏥</div>
+				<h3>CAPS</h3>
+				<p>Centro de Atenção Psicossocial</p>
+				<p>Atendimento especializado</p>
+			</div>
+			<div class="resource-card">
+				<div class="resource-icon">💬</div>
+				<h3>Chat Online CVV</h3>
+				<p><a href="https://www.cvv.org.br/" target="_blank" rel="noopener">cvv.org.br</a></p>
+				<p>Conversa por chat</p>
+			</div>
+			<div class="resource-card">
+				<div class="resource-icon">📧</div>
+				<h3>Email</h3>
+				<p><a href="mailto:atendimento@cvv.org.br">atendimento@cvv.org.br</a></p>
+				<p>Suporte por email</p>
+			</div>
+		</div>
+
+		<div class="spacer"></div>
+
+		<div class="emergency" role="region" aria-label="Contatos de emergência">
+			<h3>🚨 Em Caso de Emergência</h3>
+			<div class="contact-grid">
+				<div class="contact-item">
+					<h4>SAMU</h4>
+					<p><strong>192</strong></p>
+				</div>
+				<div class="contact-item">
+					<h4>Polícia Militar</h4>
+					<p><strong>190</strong></p>
+				</div>
+				<div class="contact-item">
+					<h4>Bombeiros</h4>
+					<p><strong>193</strong></p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section reveal" aria-labelledby="mythsTitle">
+		<h2 id="mythsTitle" class="section-title">🔍 Mitos vs Realidade</h2>
+		<div class="stats-grid">
+			<div class="card">
+				<h3>❌ MITO</h3>
+				<p><strong>"Quem fala sobre suicídio não vai fazer"</strong></p>
+				<p>Pessoas que morrem por suicídio frequentemente deram sinais ou falaram sobre isso.</p>
+			</div>
+			<div class="card">
+				<h3>✅ REALIDADE</h3>
+				<p><strong>"Falar sobre suicídio não aumenta o risco"</strong></p>
+				<p>Conversar de forma responsável pode incentivar a busca por ajuda.</p>
+			</div>
+			<div class="card">
+				<h3>❌ MITO</h3>
+				<p><strong>"Suicídio acontece sem aviso"</strong></p>
+				<p>Geralmente há sinais de alerta identificáveis.</p>
+			</div>
+			<div class="card">
+				<h3>✅ REALIDADE</h3>
+				<p><strong>"Tratamento profissional é eficaz"</strong></p>
+				<p>Terapia e acompanhamento médico são estratégias efetivas de prevenção.</p>
+			</div>
+		</div>
+	</section>
+
+	<footer class="footer" role="contentinfo">
+		<p>💛 Setembro Amarelo — Campanha de Prevenção ao Suicídio</p>
+		<p>Se você está passando por um momento difícil, lembre-se: você não está sozinho.</p>
+		<p><em>"A vida é preciosa. Sua vida é preciosa."</em></p>
+	</footer>
+
+	<!-- Modal de Ajuda Rápida -->
+	<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" aria-describedby="helpDesc">
+		<div class="modal-content">
+			<button class="close" id="closeHelp" aria-label="Fechar">×</button>
+			<h2 id="helpTitle">💛 Precisa de Ajuda?</h2>
+			<p id="helpDesc">Se você ou alguém que conhece está pensando em suicídio:</p>
+			<ul class="list">
+				<li>Ligue para o CVV: 188 (gratuito, 24h)</li>
+				<li>Procure um hospital ou UPA mais próximo</li>
+				<li>Entre em contato com um psicólogo ou psiquiatra</li>
+				<li>Converse com alguém de confiança</li>
+			</ul>
+			<div class="spacer"></div>
+			<button class="btn" id="okHelp">Entendi</button>
+		</div>
+	</div>
+
+	<!-- Botão flutuante de ajuda -->
+	<button class="btn" id="helpBtn" style="position: fixed; bottom: 24px; right: 24px; border-radius: 50%; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;">💛</button>
+
+	<script>
+		// Util: seguro para query
+		const $ = (sel, root = document) => root.querySelector(sel);
+		const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+		// Tema e preferências
+		const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+		function applySavedPrefs() {
+			const savedTheme = localStorage.getItem('theme');
+			const savedFont = localStorage.getItem('fontLarge') === '1';
+			const savedContrast = localStorage.getItem('highContrast') === '1';
+			if ((savedTheme === 'dark') || (!savedTheme && prefersDark)) {
+				document.body.classList.remove('light-theme');
+				document.body.classList.add('dark-theme');
+				$('#themeToggle').setAttribute('aria-pressed', 'true');
+			}
+			if (savedFont) {
+				document.body.classList.add('large-font');
+				$('#fontToggle').setAttribute('aria-pressed', 'true');
+			}
+			if (savedContrast) {
+				document.body.classList.add('high-contrast');
+				$('#contrastToggle').setAttribute('aria-pressed', 'true');
+			}
+		}
+		function toggleTheme() {
+			const isLight = document.body.classList.contains('light-theme');
+			document.body.classList.toggle('light-theme', !isLight);
+			document.body.classList.toggle('dark-theme', isLight);
+			$('#themeToggle').setAttribute('aria-pressed', String(isLight));
+			localStorage.setItem('theme', isLight ? 'dark' : 'light');
+		}
+		function toggleFont() {
+			const on = !document.body.classList.contains('large-font');
+			document.body.classList.toggle('large-font', on);
+			$('#fontToggle').setAttribute('aria-pressed', String(on));
+			localStorage.setItem('fontLarge', on ? '1' : '0');
+		}
+		function toggleContrast() {
+			const on = !document.body.classList.contains('high-contrast');
+			document.body.classList.toggle('high-contrast', on);
+			$('#contrastToggle').setAttribute('aria-pressed', String(on));
+			localStorage.setItem('highContrast', on ? '1' : '0');
+		}
+
+		// Partículas decorativas
+		function createParticles() {
+			const container = $('#particles');
+			if (!container) return;
+			for (let i = 0; i < 18; i++) {
+				const p = document.createElement('div');
+				p.className = 'particle';
+				p.style.left = Math.random() * 100 + '%';
+				p.style.top = Math.random() * 100 + '%';
+				const s = (Math.random() * 10 + 5);
+				p.style.width = p.style.height = s + 'px';
+				p.style.animationDelay = (Math.random() * 6) + 's';
+				container.appendChild(p);
+			}
+		}
+
+		// Contador simbólico
+		function startLivesCounter() {
+			let count = Math.floor(Math.random() * 50) + 10;
+			const el = $('#counterValue');
+			if (!el) return;
+			el.textContent = count;
+			setInterval(() => {
+				if (Math.random() < 0.2) {
+					count++;
+					el.textContent = String(count);
+				}
+			}, 5000);
+		}
+
+		// Animações on-scroll
+		function setupReveal() {
+			const obs = new IntersectionObserver(entries => {
+				entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+			}, { threshold: .1 });
+			$$('.reveal').forEach(el => obs.observe(el));
+		}
+
+		// Dados interativos: barras
+		function setupAgeInfo() {
+			const info = {
+				'15-24': 'Jovens: pressões acadêmicas e sociais, cyberbullying, identidade.',
+				'25-34': 'Adultos jovens: pressões profissionais e relacionamentos.',
+				'35-54': 'Responsabilidades familiares, crises, trabalho.',
+				'55+': 'Isolamento, saúde, perdas significativas.'
+			};
+			const handler = (age) => alert('Faixa etária ' + age + ':\n\n' + info[age]);
+			$$('.bar').forEach(b => {
+				b.addEventListener('click', () => handler(b.dataset.age));
+				b.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); handler(b.dataset.age); } });
+			});
+		}
+
+		// Dicas
+		const tips = [
+			'Pratique gratidão: anote 3 coisas boas de hoje.',
+			'Movimente-se por 10 minutos agora.',
+			'Respire fundo 5 vezes, lentamente.',
+			'Beba água e alongue o pescoço e ombros.',
+			'Envie uma mensagem para alguém de confiança.',
+			'Reduza notícias negativas por algumas horas.',
+			'Durma no mesmo horário hoje.',
+			'Procure luz natural por alguns minutos.',
+			'Anote um pensamento difícil e escreva um alternativo mais compassivo.',
+			'Desconecte-se das redes por 30 minutos.',
+			'Cozinhe algo simples e nutritivo.',
+			'Escreva uma carta para você do futuro sendo gentil.',
+			'Organize um pequeno espaço ao seu redor.',
+			'Agende uma consulta com profissional se precisar.',
+			'Técnica 5-4-3-2-1 para se ancorar ao presente.'
+		];
+		let tipsTimer = null;
+		function loadDailyTip(randomize = false) {
+			const idx = randomize ? Math.floor(Math.random() * tips.length) : (new Date().getDate() % tips.length);
+			const tip = tips[idx] || tips[0];
+			const el = $('#dailyTip');
+			if (el) el.textContent = tip;
+		}
+		function scheduleTips() {
+			clearInterval(tipsTimer);
+			loadDailyTip(true);
+			tipsTimer = setInterval(() => loadDailyTip(true), 4 * 60 * 60 * 1000); // 4h
+			alert('Dicas serão atualizadas a cada 4 horas.');
+		}
+		function stopTips() {
+			clearInterval(tipsTimer);
+			alert('Agendamento de dicas interrompido.');
+		}
+
+		// Quiz
+		const quizData = [
+			{ q: 'Qual é a principal causa associada ao suicídio?', opts: ['Problemas financeiros', 'Transtornos mentais não tratados', 'Desemprego', 'Problemas de relacionamento'], ok: 1, exp: 'Transtornos mentais não tratados, especialmente depressão, estão fortemente associados.' },
+			{ q: 'Número do CVV para ajuda em crise?', opts: ['186','188','190','192'], ok: 1, exp: 'O CVV atende pelo 188, gratuito e 24h.' },
+			{ q: 'Aproximadamente quantos casos podem ser prevenidos?', opts: ['50%','70%','90%','30%'], ok: 2, exp: 'Estudos indicam que até 90% podem ser prevenidos com intervenção adequada.' },
+			{ q: 'Falar sobre suicídio...', opts: ['Aumenta o risco','Não muda nada','Pode ajudar a buscar ajuda','É proibido'], ok: 2, exp: 'Conversar de forma responsável pode reduzir o risco e facilitar o acesso a suporte.' }
+		];
+		let qi = 0, score = 0;
+		function showQuestion() {
+			if (qi >= quizData.length) { return showQuizResult(); }
+			const { q, opts } = quizData[qi];
+			$('#quizQuestion').textContent = q;
+			const cont = $('#quizOptions');
+			cont.innerHTML = '';
+			opts.forEach((o, i) => {
+				const d = document.createElement('div');
+				d.className = 'quiz-option';
+				d.setAttribute('role', 'listitem');
+				d.setAttribute('tabindex', '0');
+				d.textContent = o;
+				d.onclick = () => selectAnswer(i);
+				d.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectAnswer(i); } };
+				cont.appendChild(d);
+			});
+			$('#progressFill').style.width = (qi / quizData.length) * 100 + '%';
+			$('#nextBtn').style.display = 'none';
+			$('#quizResult').innerHTML = '';
+		}
+		function selectAnswer(i) {
+			const q = quizData[qi];
+			const opts = $$('.quiz-option');
+			opts.forEach((el, idx) => {
+				el.onclick = null; el.onkeydown = null;
+				if (idx === q.ok) el.classList.add('correct');
+				else if (idx === i) el.classList.add('incorrect');
+			});
+			if (i === q.ok) score++;
+			setTimeout(() => { $('#nextBtn').style.display = 'inline-block'; }, 600);
+		}
+		function nextQuestion() { qi++; showQuestion(); }
+		function showQuizResult() {
+			const pct = Math.round((score / quizData.length) * 100);
+			let msg = pct >= 80 ? '🎉 Excelente!' : pct >= 60 ? '👍 Bom trabalho!' : '📚 Continue aprendendo!';
+			$('#quizQuestion').textContent = 'Fim do quiz';
+			$('#quizOptions').innerHTML = '';
+			$('#progressFill').style.width = '100%';
+			$('#nextBtn').style.display = 'none';
+			$('#quizResult').innerHTML = `<h3>Resultado: ${score}/${quizData.length} (${pct}%)</h3><p>${msg}</p><div class="spacer"></div><button class="btn" id="restartQuiz">Refazer quiz</button>`;
+			$('#restartQuiz').onclick = () => { qi = 0; score = 0; showQuestion(); };
+		}
+
+		// Exercícios de respiração
+		let t478 = null, t44 = null, phase478 = 0, phase44 = 0;
+		function start478() {
+			const c = $('#circle478'); if (!c) return;
+			stop478();
+			phase478 = 0;
+			const steps = [
+				{ txt: 'Inspire (4s)', cls: 'inhale', dur: 4000 },
+				{ txt: 'Segure (7s)', cls: '', dur: 7000 },
+				{ txt: 'Expire (8s)', cls: 'exhale', dur: 8000 }
+			];
+			function loop() {
+				const st = steps[phase478 % steps.length];
+				c.textContent = st.txt;
+				c.classList.remove('inhale','exhale');
+				if (st.cls) c.classList.add(st.cls);
+				t478 = setTimeout(() => { phase478++; loop(); }, st.dur);
+			}
+			loop();
+		}
+		function stop478() { clearTimeout(t478); const c = $('#circle478'); if (c){ c.textContent = 'Clique para iniciar'; c.classList.remove('inhale','exhale'); } }
+
+		function start44() {
+			const c = $('#circle44'); if (!c) return;
+			stop44();
+			phase44 = 0;
+			function loop() {
+				const inhale = phase44 % 2 === 0;
+				c.textContent = inhale ? 'Inspire (4s)' : 'Expire (4s)';
+				c.classList.remove('inhale','exhale');
+				c.classList.add(inhale ? 'inhale' : 'exhale');
+				t44 = setTimeout(() => { phase44++; loop(); }, 4000);
+			}
+			loop();
+		}
+		function stop44() { clearTimeout(t44); const c = $('#circle44'); if (c){ c.textContent = 'Clique para iniciar'; c.classList.remove('inhale','exhale'); } }
+
+		// Grounding, Diário, CBT: salvar no localStorage
+		function saveLS(key, value) { try { localStorage.setItem(key, value); } catch(e){} }
+		function loadLS(key, def='') { try { return localStorage.getItem(key) ?? def; } catch(e){ return def; } }
+
+		// Plano de segurança
+		function savePlan() {
+			saveLS('psSigns', $('#psSigns').value);
+			saveLS('psStrategies', $('#psStrategies').value);
+			saveLS('psEnvironment', $('#psEnvironment').value);
+			saveLS('psContact1', $('#psContact1').value);
+			saveLS('psContact2', $('#psContact2').value);
+			saveLS('psContact3', $('#psContact3').value);
+			alert('Plano de segurança salvo no dispositivo.');
+		}
+		function loadPlan() {
+			$('#psSigns').value = loadLS('psSigns');
+			$('#psStrategies').value = loadLS('psStrategies');
+			$('#psEnvironment').value = loadLS('psEnvironment');
+			$('#psContact1').value = loadLS('psContact1');
+			$('#psContact2').value = loadLS('psContact2');
+			$('#psContact3').value = loadLS('psContact3');
+		}
+
+		// Rastreador de humor
+		function getMoodHistory() { try { return JSON.parse(localStorage.getItem('moodHistory') || '[]'); } catch(e){ return []; } }
+		function setMoodHistory(arr) { saveLS('moodHistory', JSON.stringify(arr.slice(-30))); } // guarda 30 dias
+		function renderMoodChart() {
+			const data = getMoodHistory();
+			const chart = $('#moodChart');
+			chart.innerHTML = '';
+			data.forEach(d => {
+				const b = document.createElement('div');
+				b.className = 'mood-bar';
+				const h = Math.max(4, (d.value / 10) * 120);
+				b.style.height = h + 'px';
+				b.title = `${d.date} • ${d.value} — ${d.note || ''}`;
+				chart.appendChild(b);
+			});
+		}
+
+		// Compartilhar / imprimir
+		async function sharePage() {
+			const data = {
+				title: document.title,
+				text: 'Conteúdo sobre prevenção ao suicídio — Setembro Amarelo.',
+				url: location.href
+			};
+			if (navigator.share) {
+				try { await navigator.share(data); } catch(e){}
+			} else {
+				try {
+					await navigator.clipboard.writeText(`${data.title}\n${data.text}\n${data.url}`);
+					alert('Link copiado para a área de transferência.');
+				} catch(e) {
+					alert('Copie o link do navegador para compartilhar.');
+				}
+			}
+		}
+
+		// Modal de ajuda
+		function openHelp() { $('#helpModal').style.display = 'flex'; }
+		function closeHelp() { $('#helpModal').style.display = 'none'; }
+
+		// Inicialização
+		window.addEventListener('DOMContentLoaded', () => {
+			applySavedPrefs();
+			createParticles();
+			startLivesCounter();
+			setupReveal();
+			setupAgeInfo();
+
+			// Dicas
+			loadDailyTip();
+			$('#newTip').addEventListener('click', () => loadDailyTip(true));
+			$('#scheduleTip').addEventListener('click', scheduleTips);
+			$('#stopTips').addEventListener('click', stopTips);
+
+			// Quiz
+			showQuestion();
+			$('#nextBtn').addEventListener('click', nextQuestion);
+
+			// Exercícios respiração
+			$('[data-ex="478-start"]').addEventListener('click', start478);
+			$('[data-ex="478-stop"]').addEventListener('click', stop478);
+			$('[data-ex="44-start"]').addEventListener('click', start44);
+			$('[data-ex="44-stop"]').addEventListener('click', stop44);
+			$('#circle478').addEventListener('click', start478);
+			$('#circle44').addEventListener('click', start44);
+			$('#circle478').addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();start478();} });
+			$('#circle44').addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();start44();} });
+
+			// Grounding / Diário / CBT
+			$('#groundingNotes').value = loadLS('groundingNotes');
+			$('#journal').value = loadLS('journal');
+			$('#saveGrounding').addEventListener('click', () => { saveLS('groundingNotes', $('#groundingNotes').value); alert('Anotações salvas.'); });
+			$('#saveJournal').addEventListener('click', () => { saveLS('journal', $('#journal').value); alert('Diário salvo.'); });
+			$('#saveCbt').addEventListener('click', () => {
+				saveLS('cbtThought', $('#thought').value);
+				saveLS('cbtEvidence', $('#evidence').value);
+				saveLS('cbtAlt', $('#altThought').value);
+				alert('Reflexão salva.');
+			});
+			$('#thought').value = loadLS('cbtThought');
+			$('#evidence').value = loadLS('cbtEvidence');
+			$('#altThought').value = loadLS('cbtAlt');
+
+			// Plano de segurança
+			loadPlan();
+			$('#savePlan').addEventListener('click', savePlan);
+
+			// Humor
+			$('#mood').addEventListener('input', (e) => { $('#moodValue').textContent = e.target.value; });
+			$('#saveMood').addEventListener('click', () => {
+				const value = Number($('#mood').value);
+				const note = $('#moodNote').value.trim();
+				const today = new Date().toISOString().slice(0,10);
+				const hist = getMoodHistory().filter(d => d.date !== today);
+				hist.push({ date: today, value, note });
+				setMoodHistory(hist);
+				renderMoodChart();
+				alert('Dia salvo no rastreador.');
+			});
+			$('#clearMood').addEventListener('click', () => {
+				if (confirm('Apagar histórico de humor deste dispositivo?')) { setMoodHistory([]); renderMoodChart(); }
+			});
+			renderMoodChart();
+
+			// Tema e acessibilidade
+			$('#themeToggle').addEventListener('click', toggleTheme);
+			$('#fontToggle').addEventListener('click', toggleFont);
+			$('#contrastToggle').addEventListener('click', toggleContrast);
+			$('#a11yToggle').addEventListener('click', () => {
+				alert('Dicas de Acessibilidade:\n\n• Use Tab e Enter/Espaço para navegar.\n• Ative Alto Contraste para maior legibilidade.\n• Aumente a Fonte se preferir textos maiores.\n• Todos os dados são salvos localmente no dispositivo.');
+			});
+
+			// Compartilhar e imprimir
+			$('#shareBtn').addEventListener('click', sharePage);
+			$('#printBtn').addEventListener('click', () => window.print());
+
+			// Modal de ajuda
+			$('#helpBtn').addEventListener('click', openHelp);
+			$('#closeHelp').addEventListener('click', closeHelp);
+			$('#okHelp').addEventListener('click', closeHelp);
+
+			// Konami (easter egg)
+			let k = [], code = [38,38,40,40,37,39,37,39,66,65].join(',');
+			document.addEventListener('keydown', (e) => {
+				k.push(e.keyCode); if (k.length > 10) k.shift();
+				if (k.join(',') === code) heartRain();
+			});
+
+			// Atualização leve do número global a cada 30s
+			setInterval(() => {
+				const el = $('#globalStat');
+				if (!el) return;
+				const current = parseInt((el.textContent || '703000').replace(/\D/g, ''), 10) || 703000;
+				const variation = Math.floor(Math.random() * 800) - 400;
+				const nv = Math.max(700000, current + variation);
+				el.textContent = nv.toLocaleString('pt-BR');
+			}, 30000);
+		});
+
+		function heartRain() {
+			for (let i = 0; i < 36; i++) {
+				setTimeout(() => {
+					const h = document.createElement('div');
+					h.textContent = '💛';
+					h.style.position = 'fixed';
+					h.style.left = Math.random() * 100 + '%';
+					h.style.top = '-40px';
+					h.style.fontSize = '2rem';
+					h.style.pointerEvents = 'none';
+					h.style.zIndex = '1000';
+					h.style.animation = 'fall 3s linear forwards';
+					document.body.appendChild(h);
+					setTimeout(() => h.remove(), 3000);
+				}, i * 90);
+			}
+			const style = document.createElement('style');
+			style.textContent = '@keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }';
+			document.head.appendChild(style);
+		}
+	</script>
+</body>
+</html>
